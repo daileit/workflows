@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "3ba388df-1bed-4431-b0a2-73cd914294dc",
+    "versionId": "7b5cf455-5ccf-4732-9968-0b88b70a4029",
     "workflowId": "zV8jdIuvYg5IT9ek",
     "nodes": [
       {
@@ -303,7 +303,7 @@
       {
         "parameters": {
           "respondWith": "json",
-          "responseBody": "={\n  \"message\": \"Deployment workflow finished\",\n  \"status\": {{ $('get_result').first().json.run_code === 0 && $('get_result').first().json.cleanup_code === 0 ? '\"success\"' : '\"failed\"' }}\n}",
+          "responseBody": "={\n  \"message\": {{ JSON.stringify($('get_result').first()?.json?.error || \"Deployment workflow finished\") }},\n  \"status\": {{ $('get_result').first().json.run_code === 0 && $('get_result').first().json.cleanup_code === 0 ? '\"success\"' : '\"failed\"' }}\n}",
           "options": {
             "responseCode": "={{ $('get_result').first().json.run_code === 0 && $('get_result').first().json.cleanup_code === 0 ? 200 : 500 }}"
           }
@@ -332,6 +332,12 @@
                 "name": "cleanup_code",
                 "value": "={{ $('docker_images_clean').first()?.json?.code ?? 1 }}",
                 "type": "number"
+              },
+              {
+                "id": "bab94fa1-32ec-435a-8f77-6f86f7c08974",
+                "name": "error",
+                "value": "={{ [$('docker_run').first()?.json?.stderr, $('docker_images_clean').first()?.json?.stderr].filter(Boolean).join('\\n') }}",
+                "type": "string"
               }
             ]
           },
@@ -602,13 +608,13 @@
     },
     "nodeGroups": [],
     "authors": "Dai Le",
-    "name": "Version 3ba388df",
+    "name": "Version 7b5cf455",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-11-29T17:06:52.333Z",
-    "updatedAt": "2026-11-29T17:06:55.651Z"
+    "createdAt": "2026-11-29T18:07:23.314Z",
+    "updatedAt": "2026-11-29T18:07:32.831Z"
   },
-  "activeVersionId": "3ba388df-1bed-4431-b0a2-73cd914294dc",
+  "activeVersionId": "7b5cf455-5ccf-4732-9968-0b88b70a4029",
   "connections": {
     "Webhook": {
       "main": [
@@ -1087,7 +1093,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={\n  \"message\": \"Deployment workflow finished\",\n  \"status\": {{ $('get_result').first().json.run_code === 0 && $('get_result').first().json.cleanup_code === 0 ? '\"success\"' : '\"failed\"' }}\n}",
+        "responseBody": "={\n  \"message\": {{ JSON.stringify($('get_result').first()?.json?.error || \"Deployment workflow finished\") }},\n  \"status\": {{ $('get_result').first().json.run_code === 0 && $('get_result').first().json.cleanup_code === 0 ? '\"success\"' : '\"failed\"' }}\n}",
         "options": {
           "responseCode": "={{ $('get_result').first().json.run_code === 0 && $('get_result').first().json.cleanup_code === 0 ? 200 : 500 }}"
         }
@@ -1116,6 +1122,12 @@
               "name": "cleanup_code",
               "value": "={{ $('docker_images_clean').first()?.json?.code ?? 1 }}",
               "type": "number"
+            },
+            {
+              "id": "bab94fa1-32ec-435a-8f77-6f86f7c08974",
+              "name": "error",
+              "value": "={{ [$('docker_run').first()?.json?.stderr, $('docker_images_clean').first()?.json?.stderr].filter(Boolean).join('\\n') }}",
+              "type": "string"
             }
           ]
         },
@@ -1235,7 +1247,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-29T17:06:52.331Z",
-  "versionId": "3ba388df-1bed-4431-b0a2-73cd914294dc",
-  "workflow_meta": "[Version 3ba388df] "
+  "updatedAt": "2026-11-29T18:07:23.313Z",
+  "versionId": "7b5cf455-5ccf-4732-9968-0b88b70a4029",
+  "workflow_meta": "[Version 7b5cf455] "
 }
