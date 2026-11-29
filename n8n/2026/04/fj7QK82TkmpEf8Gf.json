@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "02efce27-98b4-404e-bc2f-29039ff24473",
+    "versionId": "f42d46ee-cefc-4ea9-9254-1cf80d457b9e",
     "workflowId": "fj7QK82TkmpEf8Gf",
     "nodes": [
       {
@@ -246,7 +246,7 @@
               {
                 "id": "f65a54db-19eb-4176-8f2e-bba256e9240d",
                 "name": "env",
-                "value": "=-e APP_DEPLOY_TIME=\"{{ $now.setZone('Asia/Ho_Chi_Minh').format('LLL dd, yyyy H:mm:ss') }}\" -e TZ={{ $json.data.find(item => item.Key === 'DOCKER_TZ')?.Value ?? 'Asia/Ho_Chi_Minh'}} {{ $json.data .filter(item => item.Key && !item.Key.trim().startsWith('DOCKER')) .map(item => `-e ${item.Key.trim()}=${item.Value} `) .join('') }}",
+                "value": "=-e APP_DEPLOY_TIME=\"{{ $now.setZone('Asia/Ho_Chi_Minh').format('LLL dd, yyyy H:mm:ss') }}\" -e TZ={{ $json.data.find(item => item.Key === 'DOCKER_TZ')?.Value ?? 'Asia/Ho_Chi_Minh'}} {{ $json.data .filter(item => item.Key && !item.Key.trim().startsWith('DOCKER')) .map(item => `-e ${item.Key.trim()}=${item.Value} `) .join('') }}{{ ($('trigger').item.json.env ?? []).map(e => `-e ${e} `).join('') }}",
                 "type": "string"
               },
               {
@@ -409,6 +409,12 @@
                 "name": "tag",
                 "value": "={{ $json.tag ?? $json.query.tag }}",
                 "type": "string"
+              },
+              {
+                "id": "53be5c32-da28-4124-9808-b132cdfc9f90",
+                "name": "env",
+                "value": "={{ (() => { try { const v = $json.env ?? $json.body?.env; const p = typeof v === 'string' ? JSON.parse(v) : v; return Array.isArray(p) && p.every(i => typeof i === 'string' && /^[A-Za-z_][A-Za-z0-9_]*=.+/.test(i)) ? p : []; } catch { return []; } })() }}",
+                "type": "array"
               }
             ]
           },
@@ -596,13 +602,13 @@
     },
     "nodeGroups": [],
     "authors": "Dai Le",
-    "name": "Version 02efce27",
+    "name": "Version f42d46ee",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-10-31T09:55:27.057Z",
-    "updatedAt": "2026-10-31T09:55:31.277Z"
+    "createdAt": "2026-11-29T11:31:57.212Z",
+    "updatedAt": "2026-11-29T11:32:18.227Z"
   },
-  "activeVersionId": "02efce27-98b4-404e-bc2f-29039ff24473",
+  "activeVersionId": "f42d46ee-cefc-4ea9-9254-1cf80d457b9e",
   "connections": {
     "Webhook": {
       "main": [
@@ -1024,7 +1030,7 @@
             {
               "id": "f65a54db-19eb-4176-8f2e-bba256e9240d",
               "name": "env",
-              "value": "=-e APP_DEPLOY_TIME=\"{{ $now.setZone('Asia/Ho_Chi_Minh').format('LLL dd, yyyy H:mm:ss') }}\" -e TZ={{ $json.data.find(item => item.Key === 'DOCKER_TZ')?.Value ?? 'Asia/Ho_Chi_Minh'}} {{ $json.data .filter(item => item.Key && !item.Key.trim().startsWith('DOCKER')) .map(item => `-e ${item.Key.trim()}=${item.Value} `) .join('') }}",
+              "value": "=-e APP_DEPLOY_TIME=\"{{ $now.setZone('Asia/Ho_Chi_Minh').format('LLL dd, yyyy H:mm:ss') }}\" -e TZ={{ $json.data.find(item => item.Key === 'DOCKER_TZ')?.Value ?? 'Asia/Ho_Chi_Minh'}} {{ $json.data .filter(item => item.Key && !item.Key.trim().startsWith('DOCKER')) .map(item => `-e ${item.Key.trim()}=${item.Value} `) .join('') }}{{ ($('trigger').item.json.env ?? []).map(e => `-e ${e} `).join('') }}",
               "type": "string"
             },
             {
@@ -1189,9 +1195,9 @@
               "type": "string"
             },
             {
-              "id": "1029a42f-a2d0-4779-a4ed-2667a973edcf",
+              "id": "53be5c32-da28-4124-9808-b132cdfc9f90",
               "name": "env",
-              "value": "",
+              "value": "={{ (() => { try { const v = $json.env ?? $json.body?.env; const p = typeof v === 'string' ? JSON.parse(v) : v; return Array.isArray(p) && p.every(i => typeof i === 'string' && /^[A-Za-z_][A-Za-z0-9_]*=.+/.test(i)) ? p : []; } catch { return []; } })() }}",
               "type": "array"
             }
           ]
@@ -1229,7 +1235,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-29T10:41:19.179Z",
-  "versionId": "ab0850a2-45d0-4bf0-97b8-3c952c29c2cd",
-  "workflow_meta": "[Version 02efce27] "
+  "updatedAt": "2026-11-29T11:31:57.186Z",
+  "versionId": "f42d46ee-cefc-4ea9-9254-1cf80d457b9e",
+  "workflow_meta": "[Version f42d46ee] "
 }
