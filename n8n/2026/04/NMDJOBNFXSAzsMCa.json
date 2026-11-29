@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "2229a69a-80e4-4c7c-951a-396a6db56ddd",
+    "versionId": "65165aa9-7755-4ff0-9d3d-436a547b9fea",
     "workflowId": "NMDJOBNFXSAzsMCa",
     "nodes": [
       {
@@ -996,12 +996,12 @@
         "parameters": {
           "model": {
             "__rl": true,
-            "value": "glm-5",
+            "value": "gpt-6-luna",
             "mode": "list",
-            "cachedResultName": "glm-5"
+            "cachedResultName": "gpt-6-luna"
           },
           "options": {
-            "maxTokens": 10000,
+            "maxTokens": 20000,
             "timeout": 60000,
             "maxRetries": 3
           }
@@ -1542,13 +1542,13 @@
     },
     "nodeGroups": [],
     "authors": "Dai Le",
-    "name": "Version 2229a69a",
+    "name": "Version 65165aa9",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-11-29T08:51:38.982Z",
-    "updatedAt": "2026-11-29T08:51:47.451Z"
+    "createdAt": "2026-11-29T11:53:51.376Z",
+    "updatedAt": "2026-11-29T11:53:52.773Z"
   },
-  "activeVersionId": "2229a69a-80e4-4c7c-951a-396a6db56ddd",
+  "activeVersionId": "65165aa9-7755-4ff0-9d3d-436a547b9fea",
   "connections": {
     "new_message": {
       "main": [
@@ -2950,12 +2950,12 @@
       "parameters": {
         "model": {
           "__rl": true,
-          "value": "glm-5",
+          "value": "gpt-6-luna",
           "mode": "list",
-          "cachedResultName": "glm-5"
+          "cachedResultName": "gpt-6-luna"
         },
         "options": {
-          "maxTokens": 10000,
+          "maxTokens": 20000,
           "timeout": 60000,
           "maxRetries": 3
         }
@@ -3125,7 +3125,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-29T08:51:38.972Z",
-  "versionId": "2229a69a-80e4-4c7c-951a-396a6db56ddd",
-  "workflow_meta": "[Version 2229a69a] "
+  "updatedAt": "2026-11-29T11:53:51.374Z",
+  "versionId": "65165aa9-7755-4ff0-9d3d-436a547b9fea",
+  "workflow_meta": "[Version 65165aa9] "
 }
