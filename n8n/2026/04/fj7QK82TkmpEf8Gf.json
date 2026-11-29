@@ -1187,6 +1187,12 @@
               "name": "tag",
               "value": "={{ $json.tag ?? $json.query.tag }}",
               "type": "string"
+            },
+            {
+              "id": "1029a42f-a2d0-4779-a4ed-2667a973edcf",
+              "name": "env",
+              "value": "",
+              "type": "array"
             }
           ]
         },
@@ -1223,7 +1229,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-29T08:58:58.809Z",
-  "versionId": "02efce27-98b4-404e-bc2f-29039ff24473",
+  "updatedAt": "2026-11-29T10:41:19.179Z",
+  "versionId": "ab0850a2-45d0-4bf0-97b8-3c952c29c2cd",
   "workflow_meta": "[Version 02efce27] "
 }
