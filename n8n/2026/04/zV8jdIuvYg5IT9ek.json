@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "d2bd297c-b5d6-4a0a-a035-11a01c8f0f89",
+    "versionId": "3ba388df-1bed-4431-b0a2-73cd914294dc",
     "workflowId": "zV8jdIuvYg5IT9ek",
     "nodes": [
       {
@@ -246,7 +246,7 @@
               {
                 "id": "f65a54db-19eb-4176-8f2e-bba256e9240d",
                 "name": "env",
-                "value": "=-e APP_DEPLOY_TIME=\"{{ $now.setZone('Asia/Ho_Chi_Minh').format('LLL dd, yyyy H:mm:ss') }}\" -e TZ={{ $json.data.find(item => item.Key === 'DOCKER_TZ')?.Value ?? 'Asia/Ho_Chi_Minh'}} {{ $json.data .filter(item => item.Key && !item.Key.trim().startsWith('DOCKER')) .map(item => `-e ${item.Key.trim()}=${item.Value} `) .join('') }}{{ ($('trigger').item.json.env ?? []).map(e => `-e ${e} `).join('') }}",
+                "value": "=-e APP_DEPLOY_TIME=\"{{ $now.setZone('Asia/Ho_Chi_Minh').format('LLL dd, yyyy H:mm:ss') }}\" -e TZ={{ $json.data.find(item => item.Key === 'DOCKER_TZ')?.Value ?? 'Asia/Ho_Chi_Minh'}} {{ $json.data .filter(item => item.Key && !item.Key.trim().startsWith('DOCKER')) .map(item => `-e ${item.Key.trim()}=\"${item.Value}\" `) .join('') }}{{ ($('trigger').item.json.env ?? []).map(e => `-e ${item.Key.trim()}=\"${item.Value}\" `).join('') }}",
                 "type": "string"
               },
               {
@@ -602,13 +602,13 @@
     },
     "nodeGroups": [],
     "authors": "Dai Le",
-    "name": "Version d2bd297c",
+    "name": "Version 3ba388df",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-11-29T11:32:39.472Z",
-    "updatedAt": "2026-11-29T11:33:14.618Z"
+    "createdAt": "2026-11-29T17:06:52.333Z",
+    "updatedAt": "2026-11-29T17:06:55.651Z"
   },
-  "activeVersionId": "d2bd297c-b5d6-4a0a-a035-11a01c8f0f89",
+  "activeVersionId": "3ba388df-1bed-4431-b0a2-73cd914294dc",
   "connections": {
     "Webhook": {
       "main": [
@@ -1030,7 +1030,7 @@
             {
               "id": "f65a54db-19eb-4176-8f2e-bba256e9240d",
               "name": "env",
-              "value": "=-e APP_DEPLOY_TIME=\"{{ $now.setZone('Asia/Ho_Chi_Minh').format('LLL dd, yyyy H:mm:ss') }}\" -e TZ={{ $json.data.find(item => item.Key === 'DOCKER_TZ')?.Value ?? 'Asia/Ho_Chi_Minh'}} {{ $json.data .filter(item => item.Key && !item.Key.trim().startsWith('DOCKER')) .map(item => `-e ${item.Key.trim()}=${item.Value} `) .join('') }}{{ ($('trigger').item.json.env ?? []).map(e => `-e ${e} `).join('') }}",
+              "value": "=-e APP_DEPLOY_TIME=\"{{ $now.setZone('Asia/Ho_Chi_Minh').format('LLL dd, yyyy H:mm:ss') }}\" -e TZ={{ $json.data.find(item => item.Key === 'DOCKER_TZ')?.Value ?? 'Asia/Ho_Chi_Minh'}} {{ $json.data .filter(item => item.Key && !item.Key.trim().startsWith('DOCKER')) .map(item => `-e ${item.Key.trim()}=\"${item.Value}\" `) .join('') }}{{ ($('trigger').item.json.env ?? []).map(e => `-e ${item.Key.trim()}=\"${item.Value}\" `).join('') }}",
               "type": "string"
             },
             {
@@ -1235,7 +1235,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-29T11:32:39.458Z",
-  "versionId": "d2bd297c-b5d6-4a0a-a035-11a01c8f0f89",
-  "workflow_meta": "[Version d2bd297c] "
+  "updatedAt": "2026-11-29T17:06:52.331Z",
+  "versionId": "3ba388df-1bed-4431-b0a2-73cd914294dc",
+  "workflow_meta": "[Version 3ba388df] "
 }
