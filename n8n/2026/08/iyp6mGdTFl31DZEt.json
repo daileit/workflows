@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "c3ceb784-3e37-4619-8b2d-2bdbc8449255",
+    "versionId": "266961a0-e01e-4c6f-80ee-fe509736e37e",
     "workflowId": "iyp6mGdTFl31DZEt",
     "nodes": [
       {
@@ -408,7 +408,7 @@
               {
                 "id": "81e21d6e-937c-436e-a060-28f91cf953c2",
                 "name": "available_servers",
-                "value": "={{ Object.values($('get_server').item.json.data.reduce((acc, item) => { acc[item.id] = { server_name: item.server_name, id: item.id }; return acc; }, {})) }}",
+                "value": "={{ Object.values($('get_server').all().reduce((acc, item) => { \n  const data = item.json;\n  acc[data.id] = { server_name: data.server_name, id: data.id }; \n  return acc; \n}, {})) }}",
                 "type": "array"
               },
               {
@@ -587,13 +587,13 @@
     },
     "nodeGroups": [],
     "authors": "Dai Le",
-    "name": "Version c3ceb784",
+    "name": "Version 266961a0",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-10-31T17:20:35.762Z",
-    "updatedAt": "2026-10-31T17:20:40.058Z"
+    "createdAt": "2026-11-29T12:01:21.380Z",
+    "updatedAt": "2026-11-29T12:01:29.021Z"
   },
-  "activeVersionId": "c3ceb784-3e37-4619-8b2d-2bdbc8449255",
+  "activeVersionId": "266961a0-e01e-4c6f-80ee-fe509736e37e",
   "connections": {
     "get_all_servers": {
       "main": [
@@ -1156,7 +1156,7 @@
             {
               "id": "81e21d6e-937c-436e-a060-28f91cf953c2",
               "name": "available_servers",
-              "value": "={{ Object.values($('get_server').item.json.data.reduce((acc, item) => { acc[item.id] = { server_name: item.server_name, id: item.id }; return acc; }, {})) }}",
+              "value": "={{ Object.values($('get_server').all().reduce((acc, item) => { \n  const data = item.json;\n  acc[data.id] = { server_name: data.server_name, id: data.id }; \n  return acc; \n}, {})) }}",
               "type": "array"
             },
             {
@@ -1215,7 +1215,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 0,
-  "updatedAt": "2026-10-31T17:20:35.758Z",
-  "versionId": "c3ceb784-3e37-4619-8b2d-2bdbc8449255",
-  "workflow_meta": "[Version c3ceb784] "
+  "updatedAt": "2026-11-29T12:01:21.378Z",
+  "versionId": "266961a0-e01e-4c6f-80ee-fe509736e37e",
+  "workflow_meta": "[Version 266961a0] "
 }
